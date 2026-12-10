@@ -1,0 +1,120 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/date",
+      "claim": "The declared incident date is 2026-11-28.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/type",
+      "claim": "The declared incident type is mechanical_failure.",
+      "confidence": 1.0,
+      "attributes": {
+        "type": "mechanical_failure"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/incident/description",
+      "claim": "Engine failure without a collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "text": "Engine failure without a collision.",
+        "zones": [],
+        "severity_declared": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-004/estimated_amount_eur",
+      "claim": "The policyholder declares an amount of 3100 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 3100.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "The policy is effective from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "The policy covers: third_party_liability.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "third_party_liability"
+        ],
+        "product": "auto-basic"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-004",
+      "claim": "The policy deductible is 0 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 0.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Montant total TTC",
+      "claim": "The repair estimate states a total of 1850 EUR incl. tax.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Date du devis",
+      "claim": "The repair estimate is dated 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Zone",
+      "claim": "The repair estimate concerns: aile avant gauche et portiere avant gauche.",
+      "confidence": 0.95,
+      "attributes": {
+        "text": "aile avant gauche et portiere avant gauche",
+        "zones": [
+          "left",
+          "front"
+        ]
+      }
+    }
+  ],
+  "fraud": null,
+  "consistency": null,
+  "agent_runs": [],
+  "trace_id": null
+}

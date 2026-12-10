@@ -1,0 +1,105 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/date",
+      "claim": "The declared incident date is 2026-11-20.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-20"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/type",
+      "claim": "The declared incident type is collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/incident/description",
+      "claim": "Front impact at low speed.",
+      "confidence": 1.0,
+      "attributes": {
+        "text": "Front impact at low speed.",
+        "zones": [
+          "front"
+        ],
+        "severity_declared": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-002/estimated_amount_eur",
+      "claim": "The policyholder declares an amount of 4200 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 4200.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "The policy is effective from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "The policy covers: collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-002",
+      "claim": "The policy deductible is 500 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 500.0
+      }
+    },
+    {
+      "evidence_id": "ev-image-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg#desc",
+      "claim": "Image damage-front-bumper.svg shows no notable damage (front).",
+      "confidence": 0.6,
+      "attributes": {
+        "file": "damage-front-bumper.svg",
+        "zones": [
+          "front"
+        ],
+        "damaged": false,
+        "severity": "none"
+      }
+    }
+  ],
+  "fraud": null,
+  "consistency": null,
+  "agent_runs": [],
+  "trace_id": null
+}

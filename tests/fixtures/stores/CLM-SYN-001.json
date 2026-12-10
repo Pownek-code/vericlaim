@@ -1,0 +1,140 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-001/incident/date",
+      "claim": "The declared incident date is 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-001/incident/type",
+      "claim": "The declared incident type is collision.",
+      "confidence": 1.0,
+      "attributes": {
+        "type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-description",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-001/incident/description",
+      "claim": "Lateral impact while parking.",
+      "confidence": 1.0,
+      "attributes": {
+        "text": "Lateral impact while parking.",
+        "zones": [
+          "side"
+        ],
+        "severity_declared": null
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claims.json#CLM-SYN-001/estimated_amount_eur",
+      "claim": "The policyholder declares an amount of 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-policy-period",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-001",
+      "claim": "The policy is effective from 2026-01-01 to 2026-12-31.",
+      "confidence": 1.0,
+      "attributes": {
+        "effective_from": "2026-01-01",
+        "effective_to": "2026-12-31"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-001",
+      "claim": "The policy covers: collision_damage, theft, glass.",
+      "confidence": 1.0,
+      "attributes": {
+        "coverage": [
+          "collision_damage",
+          "theft",
+          "glass"
+        ],
+        "product": "auto-premium"
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policies.json#POL-SYN-AUTO-001",
+      "claim": "The policy deductible is 300 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 300.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Montant total TTC",
+      "claim": "The repair estimate states a total of 1850 EUR incl. tax.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Date du devis",
+      "claim": "The repair estimate is dated 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-pdf-estimate-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Zone",
+      "claim": "The repair estimate concerns: aile avant gauche et portiere avant gauche.",
+      "confidence": 0.95,
+      "attributes": {
+        "text": "aile avant gauche et portiere avant gauche",
+        "zones": [
+          "left",
+          "front"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-image-left-side",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg#desc",
+      "claim": "Image damage-left-side.svg shows damage on: left, front.",
+      "confidence": 0.6,
+      "attributes": {
+        "file": "damage-left-side.svg",
+        "zones": [
+          "left",
+          "front"
+        ],
+        "damaged": true,
+        "severity": "unknown"
+      }
+    }
+  ],
+  "fraud": null,
+  "consistency": null,
+  "agent_runs": [],
+  "trace_id": null
+}
