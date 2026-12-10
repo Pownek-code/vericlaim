@@ -32,3 +32,16 @@ One line per decision or surprise. This feeds the limitations section of the rep
 - Official plain-string lists (`fraud.signals`, `consistency.issues`) are kept; structured
   details live in declared extension fields, so exports still validate against the
   official JSON Schema.
+- Fraud signals have three outcomes: fired, clean, not evaluable. A low score where
+  less than half of the total signal weight could be checked is reported as `unknown`,
+  not `low` (this is CLM-SYN-002, whose estimate is missing).
+- `severity_mismatch` needs a graded photo. The SVG baseline cannot grade severity, so
+  on CLM-SYN-003 it is not evaluable; the score is 0.795 (high) from the two date and
+  amount signals alone.
+- CLM-SYN-004: R2 declines stay automatic even when fraud signals fire. Those signals
+  come from the shared estimate, not from the claim.
+- Rules cite clause *topics*. The arbiter resolves them to the clause ids retrieval put
+  in the store. If a needed clause was not retrieved, no automatic outcome is allowed:
+  the claim goes to human review with `clause_not_retrieved:<topic>` in the trail.
+- The decision's confidence is the lowest confidence among the facts it cites (clauses
+  excluded: retrieval confidence measures ranking, not reading).
