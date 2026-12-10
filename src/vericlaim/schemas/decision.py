@@ -75,7 +75,7 @@ class Decision(BaseModel):
         return tuple(c for c in self.citations if re.match(CLAUSE_ID_PATTERN, c))
 
     def to_results_dict(self) -> dict[str, Any]:
-        """Return the decision in the format of ``RESULTS_EXPECTATIONS.md``.
+        """Return the decision in the challenge's results format.
 
         Signals are reduced to their names there; the full decision keeps the details.
         """

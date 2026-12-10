@@ -2,7 +2,7 @@
 
 * ``vericlaim run <claims file> [--out results]``: for every claim, writes the evidence
   store, the decision and the letter, plus a ``results.json`` summary in the
-  RESULTS_EXPECTATIONS format, and prints a table.
+  challenge's results format, and prints a table.
 * ``vericlaim evaluate [--out results]``: runs the evaluation suite (reference claims,
   held-out claims and their perturbations) and writes ``metrics.json``, ``REPORT.md`` and
   ``example-decision.json``.
@@ -30,7 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--sequential", action="store_true", help="run agents one by one")
 
     ev = commands.add_parser("evaluate", help="Run the evaluation suite and write a report")
-    ev.add_argument("--data", type=Path, default=Path("data"), help="organisers' data folder")
+    ev.add_argument("--data", type=Path, default=Path("data"), help="data folder")
     ev.add_argument(
         "--cases", type=Path, default=Path("eval/test-cases.json"), help="held-out cases"
     )

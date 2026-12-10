@@ -1,21 +1,21 @@
+# Secrets
 .env
 .env.*
-!.env.example
+
+# Python and tools
 __pycache__/
 .pytest_cache/
-.next/
-node_modules/
-data/raw/
-*.log
-participants-github.csv
-invite-results-*.csv
-HackShield-2026-Data-AI-participants.xlsx
-participants-email-list*.txt
-# VeriClaim
 .venv/
 .ruff_cache/
 *.egg-info/
-data/vehide/*
-!data/vehide/README.md
-results/stores/
+*.log
+
+# Local data and models
+data/raw/
 models/
+
+# Generated outputs (the evaluation report in results/ is committed)
+results/stores/
+results/decisions/
+results/letters/
+results/results.json

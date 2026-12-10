@@ -13,7 +13,7 @@ Outputs go to `results/` (change with `--out`):
 
 | Path | Content |
 |---|---|
-| `results/results.json` | one decision per claim, in the `RESULTS_EXPECTATIONS.md` format |
+| `results/results.json` | one decision per claim, in the challenge's results format |
 | `results/stores/<claim>.json` | the full EvidenceStore: facts, fraud, consistency, run log |
 | `results/decisions/<claim>.json` | the full decision: rule trail, signals, citations, status trail |
 | `results/letters/<claim>.txt` | the letter to the policyholder (French) |
