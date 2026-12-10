@@ -19,6 +19,7 @@ from vericlaim.pipeline.runner import StageRunner
 from vericlaim.schemas import (
     AgentRun,
     AgentStatus,
+    AttachmentKind,
     Claim,
     ConsistencyAssessment,
     ConsistencyStatus,
@@ -66,6 +67,7 @@ class ClaimPipeline:
 
     def process(self, claim: Claim) -> PipelineResult:
         store = EvidenceStore(claim_id=claim.claim_id, trace_id=self.trace_ids())
+        store.record_run(self.intake(claim))
         self.perceive(claim, store)
         return self.finish(store)
 
@@ -78,6 +80,20 @@ class ClaimPipeline:
         return self.finish(store)
 
     # ---------------------------------------------------------------- stages
+
+    @staticmethod
+    def intake(claim: Claim) -> AgentRun:
+        """Log attachments no agent can use, so they are visible instead of ignored."""
+        problems = [
+            f"{a.reference}: unsupported file type"
+            for a in claim.attachments
+            if a.kind == AttachmentKind.UNKNOWN
+        ]
+        problems += [
+            f"{a.reference}: file not found" for a in claim.attachments if not a.path.exists()
+        ]
+        status = AgentStatus.LOW_QUALITY if problems else AgentStatus.OK
+        return AgentRun(agent="intake", status=status, errors=tuple(problems))
 
     def perceive(self, claim: Claim, store: EvidenceStore) -> None:
         """Run the perception agents and write their facts, in agent order."""

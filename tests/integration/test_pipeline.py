@@ -52,6 +52,7 @@ def test_store_and_decision_are_auditable(results, claim_id, official_schema):
     result = results[claim_id]
     jsonschema.validate(json.loads(result.store.to_json()), official_schema)
     assert [run.agent for run in result.store.agent_runs] == [
+        "intake",
         "form",
         "policy",
         "document",

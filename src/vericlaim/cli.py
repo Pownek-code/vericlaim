@@ -1,7 +1,11 @@
-"""Command line: ``vericlaim run <claims file> [--out results]``.
+"""Command line.
 
-For every claim it writes the evidence store, the decision and the letter, plus a
-``results.json`` summary in the RESULTS_EXPECTATIONS format, and prints a table.
+* ``vericlaim run <claims file> [--out results]``: for every claim, writes the evidence
+  store, the decision and the letter, plus a ``results.json`` summary in the
+  RESULTS_EXPECTATIONS format, and prints a table.
+* ``vericlaim evaluate [--out results]``: runs the evaluation suite (reference claims,
+  held-out claims and their perturbations) and writes ``metrics.json``, ``REPORT.md`` and
+  ``example-decision.json``.
 """
 
 import argparse
@@ -24,6 +28,14 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--claim-id", action="append", help="only these claims (repeatable)")
     run.add_argument("--retrieval", choices=("lexical", "dense", "hybrid"), help="clause searcher")
     run.add_argument("--sequential", action="store_true", help="run agents one by one")
+
+    ev = commands.add_parser("evaluate", help="Run the evaluation suite and write a report")
+    ev.add_argument("--data", type=Path, default=Path("data"), help="organisers' data folder")
+    ev.add_argument(
+        "--cases", type=Path, default=Path("eval/test-cases.json"), help="held-out cases"
+    )
+    ev.add_argument("--out", type=Path, default=Path("results"), help="output folder")
+    ev.add_argument("--no-ablation", action="store_true", help="skip the ablation runs")
     return parser
 
 
@@ -80,8 +92,32 @@ def print_table(results: Sequence[PipelineResult]) -> None:
         )
 
 
+def evaluate(args: argparse.Namespace) -> int:
+    from vericlaim.evaluation import report, suite
+
+    if not (args.data / "synthetic-dataset").exists():
+        print(f"No synthetic dataset under {args.data}", file=sys.stderr)
+        return 2
+    settings = Settings.from_env(
+        contract_path=args.data / "synthetic-dataset/contracts/auto-policy-synthetic.md"
+    )
+    cases = suite.build_cases(args.data, args.cases)
+    result = suite.evaluate(settings, cases, ablations={} if args.no_ablation else None)
+    paths = report.write(result, args.out)
+    for split, metrics in result.metrics.items():
+        d, c = metrics["decision"], metrics["citations"]
+        print(
+            f"{split:<6} cases={d['cases']:<4} accuracy={d['accuracy']:.3f} "
+            f"route={d['route_accuracy']:.3f} citations={c['existence_rate']:.3f}"
+        )
+    print(f"\nWrote {', '.join(str(p) for p in paths.values())}")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "evaluate":
+        return evaluate(args)
     if not args.claims.exists():
         print(f"No such file: {args.claims}", file=sys.stderr)
         return 2

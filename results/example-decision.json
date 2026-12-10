@@ -1,0 +1,34 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "rule_fired": "R6",
+  "rule_trail": [
+    "R0:pass",
+    "R1:pass",
+    "R2:pass",
+    "R3:pass",
+    "R4:pass",
+    "R5:pass",
+    "R6:fired"
+  ],
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "consistency_status": "consistent",
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "C-01",
+    "ev-pdf-estimate-amount",
+    "ev-policy-deductible",
+    "C-05"
+  ],
+  "confidence": 0.99,
+  "needs_human_review": false,
+  "explanation": "The incident of 2026-11-17 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 1850 EUR [ev-pdf-estimate-amount]. After the policy deductible of 300 EUR, the eligible amount is 1550 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05].",
+  "status_trail": [
+    "ok"
+  ]
+}

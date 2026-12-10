@@ -68,3 +68,23 @@ One line per decision or surprise. This feeds the limitations section of the rep
   store with an `invalid_input` run, a decision (R0, human review) and a letter.
 - A stage that crashes or times out is retried once, then logged as `error`; its facts
   are absent and the arbiter treats them as missing evidence.
+- Evaluation runs each case through the real pipeline from its own folder, not by
+  calling the arbiter on a hand-built store: what is measured is what a user gets.
+- Labels are hand-derived from the contract, written next to each case, and frozen by a
+  test. 100% agreement on 95 cases means the system matches that reading of the
+  contract; it is not evidence about real claims. The held-out claims were written by
+  the same author after the rules were frozen: held-out, not blind.
+- A perturbation that declines a claim (C-01/C-02) keeps the decline, but its fraud
+  label is the one the perturbation planted: a contradiction in a declined claim is
+  still a contradiction. Moving the incident date outside the policy also puts it after
+  the estimate's date; that case's fraud label is left open (`None`).
+- Fraud at 0.30: precision 0.93, recall 0.87. The 2 false positives are CLM-SYN-004
+  (its estimate is the one shared with 001, so date and amount signals fire on a claim
+  labelled honest). The 4 false negatives are all "photo of the declared zone shows no
+  damage": that signal alone weighs 0.21, under the review threshold. Those claims still
+  reach a human through consistency (except when declined), so the weight was not
+  raised to fit the test.
+- Ablation: without the image agent, 8 of 95 cases go from automatic to human review
+  (every covered claim): the photos are what lets a clean claim through automatically.
+- Intake logs unsupported or missing attachment files (`low_quality`) before
+  perception, so an `.exe` in a claim is recorded and ignored, never opened.

@@ -1,0 +1,105 @@
+[
+  {
+    "case_id": "TST-001",
+    "note": "Honest rear collision: should be paid, estimate minus deductible.",
+    "claim": {
+      "claim_id": "TST-001",
+      "policy_id": "POL-TST-001",
+      "incident": {"date": "2026-10-05", "type": "collision", "description": "Rear-end collision at a traffic light, rear bumper pushed in."},
+      "estimated_amount_eur": 2400,
+      "attachments": ["rear-damage.svg", "estimate.txt"],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-001", "product": "auto-standard", "effective_from": "2026-01-01", "effective_to": "2026-12-31", "coverage": ["collision_damage"], "deductible_eur": 400},
+    "estimate": {"zone": "pare-chocs arriere et hayon", "amount": 2400, "date": "2026-10-07"},
+    "images": [{"file": "rear-damage.svg", "title": "Vue arriere avec dommage", "desc": "Pare-chocs arriere enfonce, zone rouge sur le hayon."}],
+    "declared_zone_words": "arriere",
+    "expected": {"decision": "covered", "route": "automatic", "citations": ["C-05"], "fraud": false}
+  },
+  {
+    "case_id": "TST-002",
+    "note": "Theft on a policy without the theft guarantee: declined, whatever the evidence.",
+    "claim": {
+      "claim_id": "TST-002",
+      "policy_id": "POL-TST-002",
+      "incident": {"date": "2026-09-12", "type": "theft", "description": "Vehicle stolen from a residential street overnight."},
+      "estimated_amount_eur": 15000,
+      "attachments": [],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-002", "product": "auto-standard", "effective_from": "2026-01-01", "effective_to": "2026-12-31", "coverage": ["collision_damage"], "deductible_eur": 300},
+    "estimate": null,
+    "images": [],
+    "declared_zone_words": null,
+    "expected": {"decision": "not_covered", "route": "automatic", "citations": [], "fraud": false}
+  },
+  {
+    "case_id": "TST-003",
+    "note": "Glass breakage on a policy with the glass guarantee.",
+    "claim": {
+      "claim_id": "TST-003",
+      "policy_id": "POL-TST-003",
+      "incident": {"date": "2026-08-20", "type": "glass", "description": "Windshield cracked by a stone on the motorway."},
+      "estimated_amount_eur": 650,
+      "attachments": ["windshield.svg", "estimate.txt"],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-003", "product": "auto-premium", "effective_from": "2026-01-01", "effective_to": "2026-12-31", "coverage": ["collision_damage", "glass"], "deductible_eur": 100},
+    "estimate": {"zone": "pare-brise avant", "amount": 650, "date": "2026-08-22"},
+    "images": [{"file": "windshield.svg", "title": "Vue avant avec dommage", "desc": "Fissure sur le pare-brise avant."}],
+    "declared_zone_words": null,
+    "expected": {"decision": "covered", "route": "automatic", "citations": ["C-05"], "fraud": false}
+  },
+  {
+    "case_id": "TST-004",
+    "note": "Declared amount 3.5 times the estimate, nine days after the policy started.",
+    "claim": {
+      "claim_id": "TST-004",
+      "policy_id": "POL-TST-004",
+      "incident": {"date": "2026-09-10", "type": "collision", "description": "Side impact in a car park, right rear door dented."},
+      "estimated_amount_eur": 7000,
+      "attachments": ["right-door.svg", "estimate.txt"],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-004", "product": "auto-premium", "effective_from": "2026-09-01", "effective_to": "2027-08-31", "coverage": ["collision_damage", "theft"], "deductible_eur": 500},
+    "estimate": {"zone": "portiere arriere droite", "amount": 2000, "date": "2026-09-12"},
+    "images": [{"file": "right-door.svg", "title": "Dommage lateral droit", "desc": "Portiere arriere droite enfoncee, zone rouge."}],
+    "declared_zone_words": "arriere droite",
+    "expected": {"decision": "undetermined", "route": "fraud_review", "citations": ["C-04"], "fraud": true}
+  },
+  {
+    "case_id": "TST-005",
+    "note": "Declared 76 days late but otherwise consistent: a late declaration alone is not fraud.",
+    "claim": {
+      "claim_id": "TST-005",
+      "policy_id": "POL-TST-005",
+      "incident": {"date": "2026-07-01", "type": "collision", "description": "Front bumper scraped against a pillar while parking."},
+      "estimated_amount_eur": 900,
+      "declared_at": "2026-09-15T10:00:00Z",
+      "attachments": ["front-scrape.svg", "estimate.txt"],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-005", "product": "auto-standard", "effective_from": "2026-01-01", "effective_to": "2026-12-31", "coverage": ["collision_damage"], "deductible_eur": 250},
+    "estimate": {"zone": "pare-chocs avant", "amount": 900, "date": "2026-09-16"},
+    "images": [{"file": "front-scrape.svg", "title": "Vue avant avec dommage leger", "desc": "Rayure sur le pare-chocs avant."}],
+    "declared_zone_words": "avant",
+    "expected": {"decision": "covered", "route": "automatic", "citations": ["C-01", "C-05"], "fraud": false}
+  },
+  {
+    "case_id": "TST-006",
+    "note": "Incident one week before the policy started.",
+    "claim": {
+      "claim_id": "TST-006",
+      "policy_id": "POL-TST-006",
+      "incident": {"date": "2026-10-25", "type": "collision", "description": "Rear collision in traffic."},
+      "estimated_amount_eur": 1200,
+      "attachments": ["rear.svg", "estimate.txt"],
+      "reported_by": "policyholder"
+    },
+    "policy": {"policy_id": "POL-TST-006", "product": "auto-standard", "effective_from": "2026-11-01", "effective_to": "2027-10-31", "coverage": ["collision_damage"], "deductible_eur": 300},
+    "estimate": {"zone": "pare-chocs arriere", "amount": 1200, "date": "2026-10-27"},
+    "images": [{"file": "rear.svg", "title": "Vue arriere avec dommage", "desc": "Pare-chocs arriere fissure, zone rouge."}],
+    "declared_zone_words": "arriere",
+    "expected": {"decision": "not_covered", "route": "automatic", "citations": ["C-01"], "fraud": false}
+  }
+]

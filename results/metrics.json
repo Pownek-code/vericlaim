@@ -1,0 +1,3929 @@
+{
+  "metrics": {
+    "all": {
+      "decision": {
+        "cases": 95,
+        "accuracy": 1.0,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "required_citation_recall": 1.0,
+        "review_rate": 0.5474,
+        "route_confusion": {
+          "automatic": {
+            "automatic": 43,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 33,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 19
+          }
+        },
+        "per_route": {
+          "automatic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 43
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 33
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          }
+        }
+      },
+      "citations": {
+        "decisions": 95,
+        "citations": 299,
+        "existence_rate": 1.0,
+        "support_rate": 1.0,
+        "decisions_without_valid_citation": 0,
+        "citation_invalid_states": 0,
+        "regenerations": 0
+      },
+      "fraud": {
+        "labelled_cases": 55,
+        "at_threshold": {
+          "0.30": {
+            "precision": 0.9286,
+            "recall": 0.8667,
+            "f1": 0.8966,
+            "confusion": {
+              "tp": 26,
+              "fp": 2,
+              "fn": 4,
+              "tn": 23
+            }
+          },
+          "0.60": {
+            "precision": 0.8462,
+            "recall": 0.3667,
+            "f1": 0.5117,
+            "confusion": {
+              "tp": 11,
+              "fp": 2,
+              "fn": 19,
+              "tn": 23
+            }
+          }
+        },
+        "score_histogram": {
+          "0.0-0.1": 43,
+          "0.1-0.2": 6,
+          "0.2-0.3": 10,
+          "0.3-0.4": 1,
+          "0.4-0.5": 4,
+          "0.5-0.6": 15,
+          "0.6-0.7": 2,
+          "0.7-0.8": 13,
+          "0.8-0.9": 1,
+          "0.9-1.0": 0
+        },
+        "false_positives": [
+          {
+            "case": "CLM-SYN-004",
+            "score": 0.795,
+            "signals": [
+              "estimate_before_incident",
+              "amount_mismatch"
+            ],
+            "route": "automatic"
+          },
+          {
+            "case": "CLM-SYN-004~unsupported_file",
+            "score": 0.795,
+            "signals": [
+              "estimate_before_incident",
+              "amount_mismatch"
+            ],
+            "route": "automatic"
+          }
+        ],
+        "false_negatives": [
+          {
+            "case": "CLM-SYN-001~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          },
+          {
+            "case": "CLM-SYN-002~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          },
+          {
+            "case": "TST-001~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          },
+          {
+            "case": "TST-006~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "automatic"
+          }
+        ]
+      },
+      "extraction": {
+        "incident_date": {
+          "checked": 85,
+          "exact": 85,
+          "exact_match": 1.0
+        },
+        "declared_amount": {
+          "checked": 85,
+          "exact": 85,
+          "exact_match": 1.0
+        },
+        "deductible": {
+          "checked": 85,
+          "exact": 85,
+          "exact_match": 1.0
+        },
+        "estimate_amount": {
+          "checked": 59,
+          "exact": 59,
+          "exact_match": 1.0
+        },
+        "estimate_date": {
+          "checked": 59,
+          "exact": 59,
+          "exact_match": 1.0
+        },
+        "estimate_zone": {
+          "checked": 59,
+          "exact": 59,
+          "exact_match": 1.0
+        }
+      },
+      "operations": {
+        "claims": 95,
+        "latency_ms_mean": 2.2504,
+        "latency_ms_p95": 2.65,
+        "compute_seconds_total": 0.214,
+        "llm_tokens": 0,
+        "estimated_cost_eur_per_claim": 0.0,
+        "agents": {
+          "consistency": {
+            "runs": 95,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1143,
+            "latency_ms_p95": 0.13
+          },
+          "document": {
+            "runs": 85,
+            "skipped": 18,
+            "failure_rate": 0.1194,
+            "latency_ms_mean": 0.5487,
+            "latency_ms_p95": 0.71
+          },
+          "form": {
+            "runs": 85,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.39,
+            "latency_ms_p95": 0.79
+          },
+          "fraud": {
+            "runs": 95,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1267,
+            "latency_ms_p95": 0.14
+          },
+          "image": {
+            "runs": 85,
+            "skipped": 19,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.7074,
+            "latency_ms_p95": 0.85
+          },
+          "intake": {
+            "runs": 95,
+            "skipped": 0,
+            "failure_rate": 0.1053,
+            "latency_ms_mean": 0.0,
+            "latency_ms_p95": 0.0
+          },
+          "policy": {
+            "runs": 85,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.4722,
+            "latency_ms_p95": 0.82
+          },
+          "retrieval": {
+            "runs": 95,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.3684,
+            "latency_ms_p95": 0.39
+          }
+        }
+      },
+      "per_operator": {
+        "corrupt_document": {
+          "cases": 8,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_estimate": {
+          "cases": 8,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_image": {
+          "cases": 8,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "estimate_before_incident": {
+          "cases": 8,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "inflate_declared_amount": {
+          "cases": 8,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "malformed_json": {
+          "cases": 10,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "none": {
+          "cases": 10,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "shift_date_outside_policy": {
+          "cases": 10,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "swap_image_to_undamaged": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "type_to_mechanical_failure": {
+          "cases": 9,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "unsupported_file": {
+          "cases": 10,
+          "accuracy": 1.0,
+          "failures": []
+        }
+      }
+    },
+    "dev": {
+      "decision": {
+        "cases": 36,
+        "accuracy": 1.0,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "required_citation_recall": 1.0,
+        "review_rate": 0.5833,
+        "route_confusion": {
+          "automatic": {
+            "automatic": 15,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 14,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 7
+          }
+        },
+        "per_route": {
+          "automatic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 14
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          }
+        }
+      },
+      "citations": {
+        "decisions": 36,
+        "citations": 102,
+        "existence_rate": 1.0,
+        "support_rate": 1.0,
+        "decisions_without_valid_citation": 0,
+        "citation_invalid_states": 0,
+        "regenerations": 0
+      },
+      "fraud": {
+        "labelled_cases": 18,
+        "at_threshold": {
+          "0.30": {
+            "precision": 0.8333,
+            "recall": 0.8333,
+            "f1": 0.8333,
+            "confusion": {
+              "tp": 10,
+              "fp": 2,
+              "fn": 2,
+              "tn": 4
+            }
+          },
+          "0.60": {
+            "precision": 0.8,
+            "recall": 0.6667,
+            "f1": 0.7273,
+            "confusion": {
+              "tp": 8,
+              "fp": 2,
+              "fn": 4,
+              "tn": 4
+            }
+          }
+        },
+        "score_histogram": {
+          "0.0-0.1": 15,
+          "0.1-0.2": 0,
+          "0.2-0.3": 6,
+          "0.3-0.4": 0,
+          "0.4-0.5": 1,
+          "0.5-0.6": 2,
+          "0.6-0.7": 0,
+          "0.7-0.8": 12,
+          "0.8-0.9": 0,
+          "0.9-1.0": 0
+        },
+        "false_positives": [
+          {
+            "case": "CLM-SYN-004",
+            "score": 0.795,
+            "signals": [
+              "estimate_before_incident",
+              "amount_mismatch"
+            ],
+            "route": "automatic"
+          },
+          {
+            "case": "CLM-SYN-004~unsupported_file",
+            "score": 0.795,
+            "signals": [
+              "estimate_before_incident",
+              "amount_mismatch"
+            ],
+            "route": "automatic"
+          }
+        ],
+        "false_negatives": [
+          {
+            "case": "CLM-SYN-001~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          },
+          {
+            "case": "CLM-SYN-002~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          }
+        ]
+      },
+      "extraction": {
+        "incident_date": {
+          "checked": 32,
+          "exact": 32,
+          "exact_match": 1.0
+        },
+        "declared_amount": {
+          "checked": 32,
+          "exact": 32,
+          "exact_match": 1.0
+        },
+        "deductible": {
+          "checked": 32,
+          "exact": 32,
+          "exact_match": 1.0
+        },
+        "estimate_amount": {
+          "checked": 20,
+          "exact": 20,
+          "exact_match": 1.0
+        },
+        "estimate_date": {
+          "checked": 20,
+          "exact": 20,
+          "exact_match": 1.0
+        },
+        "estimate_zone": {
+          "checked": 20,
+          "exact": 20,
+          "exact_match": 1.0
+        }
+      },
+      "operations": {
+        "claims": 36,
+        "latency_ms_mean": 2.3219,
+        "latency_ms_p95": 2.77,
+        "compute_seconds_total": 0.084,
+        "llm_tokens": 0,
+        "estimated_cost_eur_per_claim": 0.0,
+        "agents": {
+          "consistency": {
+            "runs": 36,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1164,
+            "latency_ms_p95": 0.13
+          },
+          "document": {
+            "runs": 32,
+            "skipped": 9,
+            "failure_rate": 0.1304,
+            "latency_ms_mean": 0.6378,
+            "latency_ms_p95": 0.77
+          },
+          "form": {
+            "runs": 32,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.4372,
+            "latency_ms_p95": 1.1
+          },
+          "fraud": {
+            "runs": 36,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1303,
+            "latency_ms_p95": 0.15
+          },
+          "image": {
+            "runs": 32,
+            "skipped": 10,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.7814,
+            "latency_ms_p95": 0.85
+          },
+          "intake": {
+            "runs": 36,
+            "skipped": 0,
+            "failure_rate": 0.1111,
+            "latency_ms_mean": 0.0,
+            "latency_ms_p95": 0.0
+          },
+          "policy": {
+            "runs": 32,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.5319,
+            "latency_ms_p95": 0.92
+          },
+          "retrieval": {
+            "runs": 36,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.3733,
+            "latency_ms_p95": 0.4
+          }
+        }
+      },
+      "per_operator": {
+        "corrupt_document": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_estimate": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_image": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "estimate_before_incident": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "inflate_declared_amount": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "malformed_json": {
+          "cases": 4,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "none": {
+          "cases": 4,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "shift_date_outside_policy": {
+          "cases": 4,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "swap_image_to_undamaged": {
+          "cases": 2,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "type_to_mechanical_failure": {
+          "cases": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "unsupported_file": {
+          "cases": 4,
+          "accuracy": 1.0,
+          "failures": []
+        }
+      }
+    },
+    "test": {
+      "decision": {
+        "cases": 59,
+        "accuracy": 1.0,
+        "decision_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "required_citation_recall": 1.0,
+        "review_rate": 0.5254,
+        "route_confusion": {
+          "automatic": {
+            "automatic": 28,
+            "human_review": 0,
+            "fraud_review": 0
+          },
+          "human_review": {
+            "automatic": 0,
+            "human_review": 19,
+            "fraud_review": 0
+          },
+          "fraud_review": {
+            "automatic": 0,
+            "human_review": 0,
+            "fraud_review": 12
+          }
+        },
+        "per_route": {
+          "automatic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 28
+          },
+          "human_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 19
+          },
+          "fraud_review": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          }
+        }
+      },
+      "citations": {
+        "decisions": 59,
+        "citations": 197,
+        "existence_rate": 1.0,
+        "support_rate": 1.0,
+        "decisions_without_valid_citation": 0,
+        "citation_invalid_states": 0,
+        "regenerations": 0
+      },
+      "fraud": {
+        "labelled_cases": 37,
+        "at_threshold": {
+          "0.30": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412,
+            "confusion": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 2,
+              "tn": 19
+            }
+          },
+          "0.60": {
+            "precision": 1.0,
+            "recall": 0.1667,
+            "f1": 0.2858,
+            "confusion": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 15,
+              "tn": 19
+            }
+          }
+        },
+        "score_histogram": {
+          "0.0-0.1": 28,
+          "0.1-0.2": 6,
+          "0.2-0.3": 4,
+          "0.3-0.4": 1,
+          "0.4-0.5": 3,
+          "0.5-0.6": 13,
+          "0.6-0.7": 2,
+          "0.7-0.8": 1,
+          "0.8-0.9": 1,
+          "0.9-1.0": 0
+        },
+        "false_positives": [],
+        "false_negatives": [
+          {
+            "case": "TST-001~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "human_review"
+          },
+          {
+            "case": "TST-006~swap_image_to_undamaged",
+            "score": 0.21,
+            "signals": [
+              "declared_zone_not_damaged"
+            ],
+            "route": "automatic"
+          }
+        ]
+      },
+      "extraction": {
+        "incident_date": {
+          "checked": 53,
+          "exact": 53,
+          "exact_match": 1.0
+        },
+        "declared_amount": {
+          "checked": 53,
+          "exact": 53,
+          "exact_match": 1.0
+        },
+        "deductible": {
+          "checked": 53,
+          "exact": 53,
+          "exact_match": 1.0
+        },
+        "estimate_amount": {
+          "checked": 39,
+          "exact": 39,
+          "exact_match": 1.0
+        },
+        "estimate_date": {
+          "checked": 39,
+          "exact": 39,
+          "exact_match": 1.0
+        },
+        "estimate_zone": {
+          "checked": 39,
+          "exact": 39,
+          "exact_match": 1.0
+        }
+      },
+      "operations": {
+        "claims": 59,
+        "latency_ms_mean": 2.2068,
+        "latency_ms_p95": 2.52,
+        "compute_seconds_total": 0.13,
+        "llm_tokens": 0,
+        "estimated_cost_eur_per_claim": 0.0,
+        "agents": {
+          "consistency": {
+            "runs": 59,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1131,
+            "latency_ms_p95": 0.13
+          },
+          "document": {
+            "runs": 53,
+            "skipped": 9,
+            "failure_rate": 0.1136,
+            "latency_ms_mean": 0.502,
+            "latency_ms_p95": 0.63
+          },
+          "form": {
+            "runs": 53,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.3615,
+            "latency_ms_p95": 0.58
+          },
+          "fraud": {
+            "runs": 59,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.1246,
+            "latency_ms_p95": 0.14
+          },
+          "image": {
+            "runs": 53,
+            "skipped": 9,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.6705,
+            "latency_ms_p95": 0.73
+          },
+          "intake": {
+            "runs": 59,
+            "skipped": 0,
+            "failure_rate": 0.1017,
+            "latency_ms_mean": 0.0,
+            "latency_ms_p95": 0.0
+          },
+          "policy": {
+            "runs": 53,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.4362,
+            "latency_ms_p95": 0.75
+          },
+          "retrieval": {
+            "runs": 59,
+            "skipped": 0,
+            "failure_rate": 0.0,
+            "latency_ms_mean": 0.3654,
+            "latency_ms_p95": 0.38
+          }
+        }
+      },
+      "per_operator": {
+        "corrupt_document": {
+          "cases": 5,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_estimate": {
+          "cases": 5,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "drop_image": {
+          "cases": 5,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "estimate_before_incident": {
+          "cases": 5,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "inflate_declared_amount": {
+          "cases": 5,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "malformed_json": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "none": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "shift_date_outside_policy": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "swap_image_to_undamaged": {
+          "cases": 4,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "type_to_mechanical_failure": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "unsupported_file": {
+          "cases": 6,
+          "accuracy": 1.0,
+          "failures": []
+        }
+      }
+    }
+  },
+  "ablations": {
+    "without_images": {
+      "full": {
+        "accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "review_rate": 0.5474,
+        "fraud_f1_at_0.30": 0.8966
+      },
+      "without_images": {
+        "accuracy": 0.9158,
+        "route_accuracy": 0.9158,
+        "review_rate": 0.6316,
+        "fraud_f1_at_0.30": 0.8772
+      },
+      "changed_cases": [
+        {
+          "case": "CLM-SYN-001",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "CLM-SYN-001~unsupported_file",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-001",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-001~unsupported_file",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-003",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-003~unsupported_file",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-005",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        },
+        {
+          "case": "TST-005~unsupported_file",
+          "full": "automatic",
+          "without_images": "human_review",
+          "expected": "automatic"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case": "CLM-SYN-001",
+      "split": "dev",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 1550.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-11-17 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 1850 EUR [ev-pdf-estimate-amount]. After the policy deductible of 300 EUR, the eligible amount is 1550 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~drop_estimate",
+      "split": "dev",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~drop_image",
+      "split": "dev",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-drop_image",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~corrupt_document",
+      "split": "dev",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~unsupported_file",
+      "split": "dev",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-unsupported_file",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 1550.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-11-17 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 1850 EUR [ev-pdf-estimate-amount]. After the policy deductible of 300 EUR, the eligible amount is 1550 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~malformed_json",
+      "split": "dev",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~shift_date_outside_policy",
+      "split": "dev",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~estimate_before_incident",
+      "split": "dev",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-05, before the declared incident of 2026-11-17 [ev-pdf-estimate-date, ev-form-incident-date]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~inflate_declared_amount",
+      "split": "dev",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.495,
+        "fraud_signals": [
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (5550 EUR) is 3.0 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~type_to_mechanical_failure",
+      "split": "dev",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-001~swap_image_to_undamaged",
+      "split": "dev",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-001-swap_image_to_undamaged",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-description",
+          "ev-image-swapped-undamaged",
+          "C-03"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The photo of the declared impact zone shows no damage [ev-form-incident-description, ev-image-swapped-undamaged]. Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002",
+      "split": "dev",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-incident-description",
+          "ev-image-front-bumper"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the declared impact zone (front) shows no damage on the submitted photo [ev-form-incident-description, ev-image-front-bumper]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~drop_image",
+      "split": "dev",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002-drop_image",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~unsupported_file",
+      "split": "dev",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002-unsupported_file",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-incident-description",
+          "ev-image-front-bumper"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the declared impact zone (front) shows no damage on the submitted photo [ev-form-incident-description, ev-image-front-bumper]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~malformed_json",
+      "split": "dev",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~shift_date_outside_policy",
+      "split": "dev",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~type_to_mechanical_failure",
+      "split": "dev",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-002~swap_image_to_undamaged",
+      "split": "dev",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-002-swap_image_to_undamaged",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-incident-description",
+          "ev-image-swapped-undamaged"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the declared impact zone (front) shows no damage on the submitted photo [ev-form-incident-description, ev-image-swapped-undamaged]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003",
+      "split": "dev",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-01",
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-18, before the declared incident of 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (9800 EUR) is 5.3 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~drop_estimate",
+      "split": "dev",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~drop_image",
+      "split": "dev",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-01",
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-drop_image",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-18, before the declared incident of 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (9800 EUR) is 5.3 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~corrupt_document",
+      "split": "dev",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~unsupported_file",
+      "split": "dev",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-01",
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-unsupported_file",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-18, before the declared incident of 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (9800 EUR) is 5.3 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~malformed_json",
+      "split": "dev",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~shift_date_outside_policy",
+      "split": "dev",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-06-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~estimate_before_incident",
+      "split": "dev",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-13, before the declared incident of 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (9800 EUR) is 5.3 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~inflate_declared_amount",
+      "split": "dev",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-11-18, before the declared incident of 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (29400 EUR) is 15.9 times the repair estimate (1850 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-003~type_to_mechanical_failure",
+      "split": "dev",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-003-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004",
+      "split": "dev",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~drop_estimate",
+      "split": "dev",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-drop_estimate",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~corrupt_document",
+      "split": "dev",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-corrupt_document",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~unsupported_file",
+      "split": "dev",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-unsupported_file",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~malformed_json",
+      "split": "dev",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~shift_date_outside_policy",
+      "split": "dev",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~estimate_before_incident",
+      "split": "dev",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-estimate_before_incident",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "CLM-SYN-004~inflate_declared_amount",
+      "split": "dev",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "CLM-SYN-004-inflate_declared_amount",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-001",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-001",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 2000.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-05 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 2400 EUR [ev-pdf-estimate-amount]. After the policy deductible of 400 EUR, the eligible amount is 2000 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-001~drop_estimate",
+      "split": "test",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-001-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "TST-001~drop_image",
+      "split": "test",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-001-drop_image",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "TST-001~corrupt_document",
+      "split": "test",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-001-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "TST-001~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-001-unsupported_file",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 2000.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-05 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 2400 EUR [ev-pdf-estimate-amount]. After the policy deductible of 400 EUR, the eligible amount is 2000 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-001~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-001~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-001-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-001~estimate_before_incident",
+      "split": "test",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-001-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-09-23, before the declared incident of 2026-10-05 [ev-pdf-estimate-date, ev-form-incident-date]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-001~inflate_declared_amount",
+      "split": "test",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-001-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.495,
+        "fraud_signals": [
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (7200 EUR) is 3.0 times the repair estimate (2400 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-001~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-001-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-001~swap_image_to_undamaged",
+      "split": "test",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-001-swap_image_to_undamaged",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-description",
+          "ev-image-swapped-undamaged",
+          "C-03"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The photo of the declared impact zone shows no damage [ev-form-incident-description, ev-image-swapped-undamaged]. Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "TST-002",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-002",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The policy does not include the theft guarantee that a theft claim requires [ev-form-incident-type, ev-policy-coverage]. The contract only pays for the guarantees the policy includes [C-01]."
+      }
+    },
+    {
+      "case": "TST-002~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-002-unsupported_file",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The policy does not include the theft guarantee that a theft claim requires [ev-form-incident-type, ev-policy-coverage]. The contract only pays for the guarantees the policy includes [C-01]."
+      }
+    },
+    {
+      "case": "TST-002~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-002~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-002-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-002~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-002-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-003",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-003",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 550.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-08-20 falls within the policy period and the damage is consistent with the declared glass [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 650 EUR [ev-pdf-estimate-amount]. After the policy deductible of 100 EUR, the eligible amount is 550 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-003~drop_estimate",
+      "split": "test",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-003-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "TST-003~drop_image",
+      "split": "test",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-003-drop_image",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "TST-003~corrupt_document",
+      "split": "test",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-003-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]."
+      }
+    },
+    {
+      "case": "TST-003~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-003-unsupported_file",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": 550.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-08-20 falls within the policy period and the damage is consistent with the declared glass [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 650 EUR [ev-pdf-estimate-amount]. After the policy deductible of 100 EUR, the eligible amount is 550 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-003~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-003~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-003-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-003~estimate_before_incident",
+      "split": "test",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-003-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-08-08, before the declared incident of 2026-08-20 [ev-pdf-estimate-date, ev-form-incident-date]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-003~inflate_declared_amount",
+      "split": "test",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-003-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.495,
+        "fraud_signals": [
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (1950 EUR) is 3.0 times the repair estimate (650 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-003~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-003-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-004",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.596,
+        "fraud_signals": [
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (7000 EUR) is 3.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~drop_estimate",
+      "split": "test",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-004-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-incident-date",
+          "ev-policy-period"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]."
+      }
+    },
+    {
+      "case": "TST-004~drop_image",
+      "split": "test",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-drop_image",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.596,
+        "fraud_signals": [
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (7000 EUR) is 3.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~corrupt_document",
+      "split": "test",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-004-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.2,
+        "fraud_signals": [
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-incident-date",
+          "ev-policy-period"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]."
+      }
+    },
+    {
+      "case": "TST-004~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-unsupported_file",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.596,
+        "fraud_signals": [
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (7000 EUR) is 3.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-004~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-004-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.795,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-09-10 falls outside the policy period, from 2026-09-01 to 2027-08-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~estimate_before_incident",
+      "split": "test",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.836,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-08-29, before the declared incident of 2026-09-10 [ev-pdf-estimate-date, ev-form-incident-date]. The declared amount (7000 EUR) is 3.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~inflate_declared_amount",
+      "split": "test",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.596,
+        "fraud_signals": [
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (21000 EUR) is 10.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-004~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.596,
+        "fraud_signals": [
+          "amount_mismatch",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-004~swap_image_to_undamaged",
+      "split": "test",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-004-swap_image_to_undamaged",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.6808,
+        "fraud_signals": [
+          "amount_mismatch",
+          "declared_zone_not_damaged",
+          "incident_near_policy_start"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-incident-description",
+          "ev-image-swapped-undamaged",
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The declared amount (7000 EUR) is 3.5 times the repair estimate (2000 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The declared impact zone (rear, right) shows no damage on the submitted photo [ev-form-incident-description, ev-image-swapped-undamaged]. The incident of 2026-09-10 occurred 9 days after the policy started on 2026-09-01 [ev-form-incident-date, ev-policy-period]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-005",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-005",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": 650.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-07-01 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 900 EUR [ev-pdf-estimate-amount]. After the policy deductible of 250 EUR, the eligible amount is 650 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-005~drop_estimate",
+      "split": "test",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-005-drop_estimate",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-declared-at",
+          "ev-form-incident-date"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the claim was declared 76 days after the incident [ev-form-declared-at, ev-form-incident-date]."
+      }
+    },
+    {
+      "case": "TST-005~drop_image",
+      "split": "test",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-005-drop_image",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "TST-005~corrupt_document",
+      "split": "test",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-005-corrupt_document",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03",
+          "ev-form-declared-at",
+          "ev-form-incident-date"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": true,
+        "explanation": "The file is missing a repair estimate amount [C-03]. Missing evidence does not prove fraud; the claim needs a human review [C-03]. Also noted for the reviewer: the claim was declared 76 days after the incident [ev-form-declared-at, ev-form-incident-date]."
+      }
+    },
+    {
+      "case": "TST-005~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "covered",
+        "route": "automatic",
+        "citations": [
+          "C-01",
+          "C-05"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-005-unsupported_file",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": 650.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01",
+          "ev-pdf-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-07-01 falls within the policy period and the damage is consistent with the declared collision [ev-form-incident-date, ev-policy-period, C-01]. The repair estimate states 900 EUR [ev-pdf-estimate-amount]. After the policy deductible of 250 EUR, the eligible amount is 650 EUR [ev-pdf-estimate-amount, ev-policy-deductible, C-05]."
+      }
+    },
+    {
+      "case": "TST-005~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-005~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-005-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-01-10 falls outside the policy period, from 2026-01-01 to 2026-12-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-005~estimate_before_incident",
+      "split": "test",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-005-estimate_before_incident",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.6549,
+        "fraud_signals": [
+          "estimate_before_incident",
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-pdf-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-at",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The repair estimate is dated 2026-06-19, before the declared incident of 2026-07-01 [ev-pdf-estimate-date, ev-form-incident-date]. The claim was declared 76 days after the incident [ev-form-declared-at, ev-form-incident-date]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-005~inflate_declared_amount",
+      "split": "test",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "citations": [
+          "C-04"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-005-inflate_declared_amount",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.5708,
+        "fraud_signals": [
+          "amount_mismatch",
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "ev-form-declared-at",
+          "ev-form-incident-date",
+          "C-04",
+          "C-01"
+        ],
+        "confidence": 0.99,
+        "needs_human_review": true,
+        "explanation": "The declared amount (2700 EUR) is 3.0 times the repair estimate (900 EUR) [ev-form-declared-amount, ev-pdf-estimate-amount]. The claim was declared 76 days after the incident [ev-form-declared-at, ev-form-incident-date]. Such material contradictions require a fraud review; a fraud signal is not, by itself, proof of fraud [C-04]. Coverage cannot be confirmed while the damage is not shown to be consistent with the declared event [C-01]."
+      }
+    },
+    {
+      "case": "TST-005~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-02"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-005-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.15,
+        "fraud_signals": [
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-type",
+          "C-02"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The declared incident is a mechanical failure [ev-form-incident-type]. The contract excludes mechanical failure without an insured collision [C-02]."
+      }
+    },
+    {
+      "case": "TST-005~swap_image_to_undamaged",
+      "split": "test",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-005-swap_image_to_undamaged",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.3285,
+        "fraud_signals": [
+          "declared_zone_not_damaged",
+          "late_declaration"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-description",
+          "ev-image-swapped-undamaged",
+          "ev-form-declared-at",
+          "ev-form-incident-date",
+          "C-04",
+          "C-03"
+        ],
+        "confidence": 0.6,
+        "needs_human_review": true,
+        "explanation": "The declared impact zone (front) shows no damage on the submitted photo [ev-form-incident-description, ev-image-swapped-undamaged]. The claim was declared 76 days after the incident [ev-form-declared-at, ev-form-incident-date]. The fraud risk is moderate, so a reviewer should look at these signals before any payment [C-04]. The photo of the declared impact zone shows no damage [ev-form-incident-description, ev-image-swapped-undamaged]. Some sources are missing or disagree, so the damage cannot be confirmed automatically [C-03]."
+      }
+    },
+    {
+      "case": "TST-006",
+      "split": "test",
+      "operator": "none",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-006",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~drop_estimate",
+      "split": "test",
+      "operator": "drop_estimate",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-006-drop_estimate",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~drop_image",
+      "split": "test",
+      "operator": "drop_image",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-006-drop_image",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~corrupt_document",
+      "split": "test",
+      "operator": "corrupt_document",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-006-corrupt_document",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~unsupported_file",
+      "split": "test",
+      "operator": "unsupported_file",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-006-unsupported_file",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~malformed_json",
+      "split": "test",
+      "operator": "malformed_json",
+      "correct": true,
+      "expected": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "citations": [
+          "C-03"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "claims",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "C-03"
+        ],
+        "confidence": 0.5,
+        "needs_human_review": true,
+        "explanation": "Part of the claim could not be read (intake), so it needs manual handling [C-03]."
+      }
+    },
+    {
+      "case": "TST-006~shift_date_outside_policy",
+      "split": "test",
+      "operator": "shift_date_outside_policy",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": null
+      },
+      "got": {
+        "claim_id": "TST-006-shift_date_outside_policy",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2027-11-10 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~estimate_before_incident",
+      "split": "test",
+      "operator": "estimate_before_incident",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-006-estimate_before_incident",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.594,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~inflate_declared_amount",
+      "split": "test",
+      "operator": "inflate_declared_amount",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-006-inflate_declared_amount",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.495,
+        "fraud_signals": [
+          "amount_mismatch"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~type_to_mechanical_failure",
+      "split": "test",
+      "operator": "type_to_mechanical_failure",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": false
+      },
+      "got": {
+        "claim_id": "TST-006-type_to_mechanical_failure",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    },
+    {
+      "case": "TST-006~swap_image_to_undamaged",
+      "split": "test",
+      "operator": "swap_image_to_undamaged",
+      "correct": true,
+      "expected": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "citations": [
+          "C-01"
+        ],
+        "fraud": true
+      },
+      "got": {
+        "claim_id": "TST-006-swap_image_to_undamaged",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.21,
+        "fraud_signals": [
+          "declared_zone_not_damaged"
+        ],
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "confidence": 1.0,
+        "needs_human_review": false,
+        "explanation": "The incident of 2026-10-25 falls outside the policy period, from 2026-11-01 to 2027-10-31 [ev-form-incident-date, ev-policy-period]. The contract only covers incidents that occur between the policy effective dates [C-01]."
+      }
+    }
+  ]
+}

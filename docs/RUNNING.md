@@ -23,6 +23,31 @@ Options: `--claim-id CLM-SYN-003` (repeatable), `--policies`, `--contract`,
 The same settings can come from `VERICLAIM_CONTRACT`, `VERICLAIM_POLICIES`,
 `VERICLAIM_RETRIEVAL` and `VERICLAIM_QUERY_EXPANSION`.
 
+## Evaluation
+
+```bash
+uv run vericlaim evaluate            # writes results/metrics.json, REPORT.md, example-decision.json
+uv run vericlaim evaluate --no-ablation
+```
+
+The suite builds two splits and runs every case through the real pipeline, each in its
+own folder (`claims.json`, `policies.json`, estimate, images), exactly like a user's file:
+
+* `dev`: the 4 reference claims and their perturbations (used while building).
+* `test`: the 6 held-out claims of `eval/test-cases.json` and their perturbations. They
+  were written after the rules were frozen, by the same author: held-out, not blind.
+
+Perturbations change one thing and say what must happen: drop or corrupt the estimate,
+drop the photos, attach an `.exe`, break the JSON, move the incident outside the policy
+period, date the estimate before the incident, inflate the declared amount, change the
+type to mechanical failure, replace the photo with an undamaged one.
+
+`results/REPORT.md` has accuracy per split, the route confusion matrix, robustness per
+perturbation, fraud precision/recall at 0.30 and 0.60 with every false positive and
+negative, citation existence and support rates, extraction exact match, latency per
+stage, and an ablation without the image agent. It starts with what the numbers do
+*not* show.
+
 ## Architecture in one picture
 
 ```
