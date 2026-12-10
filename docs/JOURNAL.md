@@ -45,3 +45,14 @@ One line per decision or surprise. This feeds the limitations section of the rep
   the claim goes to human review with `clause_not_retrieved:<topic>` in the trail.
 - The decision's confidence is the lowest confidence among the facts it cites (clauses
   excluded: retrieval confidence measures ranking, not reading).
+- Contract retrieval cuts the contract at every clause heading (one chunk per clause:
+  the unit of retrieval is the unit of citation). Topic queries combine a fixed intent
+  with the claim's incident type; on the 4 reference claims every topic retrieves the
+  expected clause. For collision claims the exclusion topic returns C-01: the contract
+  has no exclusion that applies to collisions.
+- Retrieval robustness, Recall@1 on paraphrased questions (10 dev, 10 held-out, the
+  held-out set written before any run and never used for tuning):
+  BM25 0.4 / 0.3; BM25 + hand thesaurus 1.0 / 0.2 (overfits the dev questions);
+  dense e5-small-v2 0.7 / 0.9; RRF(BM25, dense) 0.5 / 0.6 (k = 60 barely separates
+  ranks 1 and 2, and no fusion weight chosen on dev helped). Default stays lexical
+  (deterministic, no model in CI); dense is an opt-in extra; the thesaurus is opt-in.
