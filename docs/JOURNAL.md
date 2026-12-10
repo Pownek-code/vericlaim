@@ -56,3 +56,15 @@ One line per decision or surprise. This feeds the limitations section of the rep
   dense e5-small-v2 0.7 / 0.9; RRF(BM25, dense) 0.5 / 0.6 (k = 60 barely separates
   ranks 1 and 2, and no fusion weight chosen on dev helped). Default stays lexical
   (deterministic, no model in CI); dense is an opt-in extra; the thesaurus is opt-in.
+- Perception writes exactly the hand-written fixture stores for the 4 reference claims
+  (tested), so the reasoning tests on fixtures and the end-to-end run agree.
+- The demo claim (`sample-claim/claim.json`) has no incident type and a policy without
+  dates. The type is inferred from the description ("Choc lateral" -> collision,
+  confidence 0.7, marked `inferred`). The missing policy period cannot be guessed, so
+  the claim goes to human review (R3) instead of the organisers' illustrative
+  "covered 1550 EUR". Deciding coverage without knowing the policy period would be a
+  guess.
+- An unreadable record (bad JSON, bad date, unknown format) is never dropped: it gets a
+  store with an `invalid_input` run, a decision (R0, human review) and a letter.
+- A stage that crashes or times out is retried once, then logged as `error`; its facts
+  are absent and the arbiter treats them as missing evidence.

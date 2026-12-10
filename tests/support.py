@@ -66,3 +66,15 @@ def prepared_store(claim_id: str) -> EvidenceStore:
 
 def decide(claim_id: str) -> Decision:
     return build_arbiter().decide(prepared_store(claim_id))
+
+
+def make_container(**overrides):
+    """A wiring container pointed at the repository's data, with optional overrides."""
+    from tests.conftest import DATA_DIR
+    from vericlaim.pipeline import Container, Settings
+
+    settings = Settings(
+        contract_path=DATA_DIR / "synthetic-dataset" / "contracts" / "auto-policy-synthetic.md",
+        policies_path=DATA_DIR / "synthetic-dataset" / "policies.json",
+    )
+    return Container(settings, **overrides)

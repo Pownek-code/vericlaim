@@ -76,6 +76,15 @@ class Claim(BaseModel):
     declared_at: dt.datetime | None = None
     reported_by: str | None = None
     attachments: tuple[Attachment, ...] = ()
+    refs: dict[str, str] = Field(
+        default_factory=dict,
+        description="Where each field was read in the source record, e.g. "
+        "``{'incident.date': 'claims.json#CLM-SYN-001/incident/date'}``.",
+    )
+
+    def ref(self, field: str) -> str:
+        """Return the source reference of a field (empty if unknown)."""
+        return self.refs.get(field, "")
 
     def attachments_of(self, kind: AttachmentKind) -> tuple[Attachment, ...]:
         """Return the attachments of one kind, in the order the claim lists them."""
