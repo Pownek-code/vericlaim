@@ -1,6 +1,9 @@
 # Journal
 
-One line per decision or surprise. This feeds the limitations section of the report.
+Design decisions and surprises from the **first prototype** (its code was removed to
+rebuild the project from scratch; it is still in the git history, before the commit
+"Start over from the design documents"). Read it as notes on what was tried, what worked
+and why, not as a description of the current code.
 
 ## Data quirks
 
